@@ -1,0 +1,130 @@
+{
+  "title": "Counter Strike 2 Stats",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Counter Strike 2 Stats セットアップ",
+        "description": "MQTTなしでCounter Strike 2 StatsをHome Assistantに直接接続します。",
+        "data": {
+          "name": "デバイス名",
+          "gsi_token": "GSIトークン",
+          "auto_generate_token": "トークンを自動生成する",
+          "use_spectated_player_data": "観戦プレイヤーデータを公開する",
+          "low_health_threshold": "低体力のしきい値",
+          "low_ammo_threshold": "弾薬不足のしきい値"
+        },
+        "data_description": {
+          "gsi_token": "空白のままにすると、安定したトークンが自動的に生成されます。"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Counter Strike 2 Stats オプション",
+        "description": "GSI設定をダウンロード: [トークンあり]({download_url}) | [トークンなし]({download_no_token_url})",
+        "data": {
+          "token_action": "トークン操作",
+          "use_spectated_player_data": "観戦プレイヤーデータを公開する",
+          "low_health_threshold": "低体力のしきい値",
+          "low_ammo_threshold": "弾薬不足のしきい値"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": { "name": "最終更新" },
+      "payload_counter": { "name": "ペイロードカウンター" },
+      "blocks_seen": { "name": "確認済みGSIブロック" },
+      "known_blocks": { "name": "既知のGSIブロック" },
+      "provider_steamid": { "name": "プロバイダーSteamID" },
+      "reported_player_name": { "name": "報告されたプレイヤー" },
+      "reported_player_steamid": { "name": "報告されたプレイヤーSteamID" },
+      "player_data_source": { "name": "プレイヤーデータソース" },
+      "spectated_player_data_source": { "name": "観戦プレイヤーデータソース" },
+      "timer_source": { "name": "タイマーソース" },
+      "map_name": { "name": "マップ" },
+      "map_mode": { "name": "モード" },
+      "map_phase": { "name": "マップフェーズ" },
+      "map_round": { "name": "マップラウンド" },
+      "round_phase": { "name": "ラウンドフェーズ" },
+      "round_win_team": { "name": "ラウンド勝利チーム" },
+      "phase": { "name": "フェーズ" },
+      "phase_ends_in_seconds": { "name": "フェーズ終了まで" },
+      "phase_ends_at": { "name": "フェーズ終了時刻" },
+      "scoreline": { "name": "スコア" },
+      "ct_score": { "name": "CTスコア" },
+      "t_score": { "name": "Tスコア" },
+      "ct_alive": { "name": "CT生存数" },
+      "t_alive": { "name": "T生存数" },
+      "ct_health_total": { "name": "CT総体力" },
+      "t_health_total": { "name": "T総体力" },
+      "alive_total": { "name": "生存プレイヤー総数" },
+      "alive_advantage": { "name": "生存数アドバンテージ" },
+      "clutch_state": { "name": "クラッチ状態" },
+      "player_name": { "name": "プレイヤー名" },
+      "player_team": { "name": "プレイヤーチーム" },
+      "player_activity": { "name": "プレイヤーの活動" },
+      "health": { "name": "体力" },
+      "armor": { "name": "アーマー" },
+      "money": { "name": "所持金" },
+      "equipment_value": { "name": "装備の価値" },
+      "flashed_percent": { "name": "フラッシュ率" },
+      "burning_percent": { "name": "燃焼率" },
+      "smoked_percent": { "name": "スモーク率" },
+      "round_kills": { "name": "ラウンドキル数" },
+      "round_headshots": { "name": "ラウンドヘッドショット数" },
+      "match_kills": { "name": "マッチキル数" },
+      "match_deaths": { "name": "マッチデス数" },
+      "match_mvps": { "name": "マッチMVP数" },
+      "active_weapon_display": { "name": "使用中の武器" },
+      "active_weapon_ammo_clip": { "name": "使用中の武器マガジン" },
+      "active_weapon_ammo_reserve": { "name": "使用中の武器予備弾薬" },
+      "bomb_state": { "name": "爆弾の状態" },
+      "bomb_timer_seconds": { "name": "爆弾タイマー" },
+      "bomb_ends_at": { "name": "爆弾爆発時刻" },
+      "bomb_site": { "name": "爆弾設置サイト" },
+      "last_bomb_event": { "name": "最後の爆弾イベント" },
+      "spectated_player_name": { "name": "観戦プレイヤー名" },
+      "spectated_player_team": { "name": "観戦プレイヤーチーム" },
+      "spectated_health": { "name": "観戦中の体力" },
+      "spectated_armor": { "name": "観戦中のアーマー" },
+      "spectated_money": { "name": "観戦中の所持金" },
+      "spectated_active_weapon_display": { "name": "観戦中の使用武器" },
+      "spectated_active_weapon_ammo_clip": { "name": "観戦中の使用武器マガジン" }
+    },
+    "binary_sensor": {
+      "provider_available": { "name": "プロバイダーブロック" },
+      "map_available": { "name": "マップブロック" },
+      "round_available": { "name": "ラウンドブロック" },
+      "player_available": { "name": "プレイヤーブロック" },
+      "phase_countdowns_available": { "name": "フェーズカウントダウンブロック" },
+      "bomb_block_available": { "name": "爆弾ブロック" },
+      "allplayers_available": { "name": "全プレイヤーブロック" },
+      "allgrenades_available": { "name": "全グレネードブロック" },
+      "phase_timer_available": { "name": "フェーズタイマー利用可能" },
+      "bomb_timer_available": { "name": "爆弾タイマー利用可能" },
+      "alive": { "name": "生存中" },
+      "low_health": { "name": "体力低下" },
+      "low_ammo": { "name": "弾薬不足" },
+      "flashed": { "name": "フラッシュ中" },
+      "burning": { "name": "燃焼中" },
+      "smoked": { "name": "スモーク内" },
+      "has_bomb": { "name": "爆弾所持" },
+      "bomb_planted": { "name": "爆弾設置済み" },
+      "spectated_player": { "name": "観戦プレイヤー" },
+      "using_spectated_player_data": { "name": "観戦プレイヤーデータを公開中" },
+      "ignored_spectated_player": { "name": "観戦プレイヤーを無視" },
+      "player_data_stale": { "name": "プレイヤーデータが古い" },
+      "spectated_player_data_available": { "name": "観戦プレイヤーデータ利用可能" },
+      "spectated_alive": { "name": "観戦中プレイヤー生存" },
+      "spectated_low_health": { "name": "観戦中プレイヤーの体力低下" },
+      "spectated_low_ammo": { "name": "観戦中プレイヤーの弾薬不足" }
+    },
+    "switch": {
+      "use_spectated_player_data": { "name": "観戦プレイヤーデータを公開する" }
+    }
+  }
+}

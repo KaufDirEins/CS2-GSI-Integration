@@ -1,0 +1,130 @@
+{
+  "title": "Counter Strike 2 Stats",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Counter Strike 2 Stats Einrichtung",
+        "description": "Counter Strike 2 Stats direkt mit Home Assistant verbinden, ohne MQTT.",
+        "data": {
+          "name": "Geraetename",
+          "gsi_token": "GSI Token",
+          "auto_generate_token": "Token automatisch erzeugen",
+          "use_spectated_player_data": "Spectated-Player-Daten veroeffentlichen",
+          "low_health_threshold": "Low-Health-Schwelle",
+          "low_ammo_threshold": "Low-Ammo-Schwelle"
+        },
+        "data_description": {
+          "gsi_token": "Leer lassen, um automatisch einen stabilen Token zu erzeugen."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Counter Strike 2 Stats Optionen",
+        "description": "GSI-Config herunterladen: [Mit Token]({download_url}) | [Ohne Token]({download_no_token_url})",
+        "data": {
+          "token_action": "Token-Aktion",
+          "use_spectated_player_data": "Spectated-Player-Daten veroeffentlichen",
+          "low_health_threshold": "Low-Health-Schwelle",
+          "low_ammo_threshold": "Low-Ammo-Schwelle"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": { "name": "Letzte Aktualisierung" },
+      "payload_counter": { "name": "Payload-Zaehler" },
+      "blocks_seen": { "name": "GSI-Bloecke gesehen" },
+      "known_blocks": { "name": "GSI-Bloecke bekannt" },
+      "provider_steamid": { "name": "Provider SteamID" },
+      "reported_player_name": { "name": "Gemeldeter Spieler" },
+      "reported_player_steamid": { "name": "Gemeldeter Spieler SteamID" },
+      "player_data_source": { "name": "Spielerdatenquelle" },
+      "spectated_player_data_source": { "name": "Spectated-Spielerdatenquelle" },
+      "timer_source": { "name": "Timer-Quelle" },
+      "map_name": { "name": "Map" },
+      "map_mode": { "name": "Modus" },
+      "map_phase": { "name": "Map-Phase" },
+      "map_round": { "name": "Map-Runde" },
+      "round_phase": { "name": "Rundenphase" },
+      "round_win_team": { "name": "Rundensiegerteam" },
+      "phase": { "name": "Phase" },
+      "phase_ends_in_seconds": { "name": "Phase endet in" },
+      "phase_ends_at": { "name": "Phase endet um" },
+      "scoreline": { "name": "Spielstand" },
+      "ct_score": { "name": "CT-Punkte" },
+      "t_score": { "name": "T-Punkte" },
+      "ct_alive": { "name": "CT am Leben" },
+      "t_alive": { "name": "T am Leben" },
+      "ct_health_total": { "name": "CT Gesundheit gesamt" },
+      "t_health_total": { "name": "T Gesundheit gesamt" },
+      "alive_total": { "name": "Spieler am Leben" },
+      "alive_advantage": { "name": "Alive-Vorteil" },
+      "clutch_state": { "name": "Clutch-Status" },
+      "player_name": { "name": "Spielername" },
+      "player_team": { "name": "Spielerteam" },
+      "player_activity": { "name": "Spieleraktivitaet" },
+      "health": { "name": "Gesundheit" },
+      "armor": { "name": "Ruestung" },
+      "money": { "name": "Geld" },
+      "equipment_value": { "name": "Ausruestungswert" },
+      "flashed_percent": { "name": "Geblendet Prozent" },
+      "burning_percent": { "name": "Brennt Prozent" },
+      "smoked_percent": { "name": "Smoke Prozent" },
+      "round_kills": { "name": "Runden-Kills" },
+      "round_headshots": { "name": "Runden-Headshots" },
+      "match_kills": { "name": "Match-Kills" },
+      "match_deaths": { "name": "Match-Tode" },
+      "match_mvps": { "name": "Match-MVPs" },
+      "active_weapon_display": { "name": "Aktive Waffe" },
+      "active_weapon_ammo_clip": { "name": "Aktive Waffe Magazin" },
+      "active_weapon_ammo_reserve": { "name": "Aktive Waffe Reserve" },
+      "bomb_state": { "name": "Bombenstatus" },
+      "bomb_timer_seconds": { "name": "Bombentimer" },
+      "bomb_ends_at": { "name": "Bombe endet um" },
+      "bomb_site": { "name": "Bombenplatz" },
+      "last_bomb_event": { "name": "Letztes Bombenereignis" },
+      "spectated_player_name": { "name": "Spectated Spielername" },
+      "spectated_player_team": { "name": "Spectated Spielerteam" },
+      "spectated_health": { "name": "Spectated Gesundheit" },
+      "spectated_armor": { "name": "Spectated Ruestung" },
+      "spectated_money": { "name": "Spectated Geld" },
+      "spectated_active_weapon_display": { "name": "Spectated aktive Waffe" },
+      "spectated_active_weapon_ammo_clip": { "name": "Spectated aktive Waffe Magazin" }
+    },
+    "binary_sensor": {
+      "provider_available": { "name": "Provider-Block" },
+      "map_available": { "name": "Map-Block" },
+      "round_available": { "name": "Runden-Block" },
+      "player_available": { "name": "Spieler-Block" },
+      "phase_countdowns_available": { "name": "Phase-Countdowns-Block" },
+      "bomb_block_available": { "name": "Bomben-Block" },
+      "allplayers_available": { "name": "Alle-Spieler-Block" },
+      "allgrenades_available": { "name": "Alle-Granaten-Block" },
+      "phase_timer_available": { "name": "Phasentimer verfuegbar" },
+      "bomb_timer_available": { "name": "Bombentimer verfuegbar" },
+      "alive": { "name": "Am Leben" },
+      "low_health": { "name": "Niedrige Gesundheit" },
+      "low_ammo": { "name": "Wenig Munition" },
+      "flashed": { "name": "Geblendet" },
+      "burning": { "name": "Brennt" },
+      "smoked": { "name": "In Smoke" },
+      "has_bomb": { "name": "Hat Bombe" },
+      "bomb_planted": { "name": "Bombe gelegt" },
+      "spectated_player": { "name": "Spectated Player" },
+      "using_spectated_player_data": { "name": "Spectated-Player-Daten werden veroeffentlicht" },
+      "ignored_spectated_player": { "name": "Spectated Player ignoriert" },
+      "player_data_stale": { "name": "Spielerdaten veraltet" },
+      "spectated_player_data_available": { "name": "Spectated-Spielerdaten verfuegbar" },
+      "spectated_alive": { "name": "Spectated am Leben" },
+      "spectated_low_health": { "name": "Spectated niedrige Gesundheit" },
+      "spectated_low_ammo": { "name": "Spectated wenig Munition" }
+    },
+    "switch": {
+      "use_spectated_player_data": { "name": "Spectated-Player-Daten veroeffentlichen" }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "title": "Counter Strike 2 Stats",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Counter Strike 2 Stats 设置",
+        "description": "无需 MQTT，将 Counter Strike 2 Stats 直接连接到 Home Assistant。",
+        "data": {
+          "name": "设备名称",
+          "gsi_token": "GSI 令牌",
+          "auto_generate_token": "自动生成令牌",
+          "use_spectated_player_data": "发布被观察玩家的数据",
+          "low_health_threshold": "低生命值阈值",
+          "low_ammo_threshold": "低弹药阈值"
+        },
+        "data_description": {
+          "gsi_token": "留空以自动生成稳定令牌。"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Counter Strike 2 Stats 选项",
+        "description": "下载GSI配置: [包含令牌]({download_url}) | [不含令牌]({download_no_token_url})",
+        "data": {
+          "token_action": "令牌操作",
+          "use_spectated_player_data": "发布被观察玩家的数据",
+          "low_health_threshold": "低生命值阈值",
+          "low_ammo_threshold": "低弹药阈值"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": { "name": "上次更新" },
+      "payload_counter": { "name": "有效载荷计数器" },
+      "blocks_seen": { "name": "已见 GSI 块" },
+      "known_blocks": { "name": "已知 GSI 块" },
+      "provider_steamid": { "name": "提供者 SteamID" },
+      "reported_player_name": { "name": "上报玩家" },
+      "reported_player_steamid": { "name": "上报玩家 SteamID" },
+      "player_data_source": { "name": "玩家数据来源" },
+      "spectated_player_data_source": { "name": "被观察玩家数据来源" },
+      "timer_source": { "name": "计时器来源" },
+      "map_name": { "name": "地图" },
+      "map_mode": { "name": "模式" },
+      "map_phase": { "name": "地图阶段" },
+      "map_round": { "name": "地图回合" },
+      "round_phase": { "name": "回合阶段" },
+      "round_win_team": { "name": "回合获胜队伍" },
+      "phase": { "name": "阶段" },
+      "phase_ends_in_seconds": { "name": "阶段剩余时间" },
+      "phase_ends_at": { "name": "阶段结束时间" },
+      "scoreline": { "name": "比分" },
+      "ct_score": { "name": "CT 分数" },
+      "t_score": { "name": "T 分数" },
+      "ct_alive": { "name": "CT 存活" },
+      "t_alive": { "name": "T 存活" },
+      "ct_health_total": { "name": "CT 总生命值" },
+      "t_health_total": { "name": "T 总生命值" },
+      "alive_total": { "name": "存活玩家总数" },
+      "alive_advantage": { "name": "存活优势" },
+      "clutch_state": { "name": "以少胜多状态" },
+      "player_name": { "name": "玩家名称" },
+      "player_team": { "name": "玩家队伍" },
+      "player_activity": { "name": "玩家活动" },
+      "health": { "name": "生命值" },
+      "armor": { "name": "护甲" },
+      "money": { "name": "金钱" },
+      "equipment_value": { "name": "装备价值" },
+      "flashed_percent": { "name": "闪光百分比" },
+      "burning_percent": { "name": "燃烧百分比" },
+      "smoked_percent": { "name": "烟雾百分比" },
+      "round_kills": { "name": "回合击杀" },
+      "round_headshots": { "name": "回合爆头" },
+      "match_kills": { "name": "比赛击杀" },
+      "match_deaths": { "name": "比赛死亡" },
+      "match_mvps": { "name": "比赛 MVP" },
+      "active_weapon_display": { "name": "当前武器" },
+      "active_weapon_ammo_clip": { "name": "当前武器弹匣" },
+      "active_weapon_ammo_reserve": { "name": "当前武器备用弹药" },
+      "bomb_state": { "name": "炸弹状态" },
+      "bomb_timer_seconds": { "name": "炸弹计时器" },
+      "bomb_ends_at": { "name": "炸弹爆炸时间" },
+      "bomb_site": { "name": "炸弹点位" },
+      "last_bomb_event": { "name": "最近炸弹事件" },
+      "spectated_player_name": { "name": "被观察玩家名称" },
+      "spectated_player_team": { "name": "被观察玩家队伍" },
+      "spectated_health": { "name": "被观察者生命值" },
+      "spectated_armor": { "name": "被观察者护甲" },
+      "spectated_money": { "name": "被观察者金钱" },
+      "spectated_active_weapon_display": { "name": "被观察者当前武器" },
+      "spectated_active_weapon_ammo_clip": { "name": "被观察者当前武器弹匣" }
+    },
+    "binary_sensor": {
+      "provider_available": { "name": "提供者块" },
+      "map_available": { "name": "地图块" },
+      "round_available": { "name": "回合块" },
+      "player_available": { "name": "玩家块" },
+      "phase_countdowns_available": { "name": "阶段倒计时块" },
+      "bomb_block_available": { "name": "炸弹块" },
+      "allplayers_available": { "name": "所有玩家块" },
+      "allgrenades_available": { "name": "所有手雷块" },
+      "phase_timer_available": { "name": "阶段计时器可用" },
+      "bomb_timer_available": { "name": "炸弹计时器可用" },
+      "alive": { "name": "存活" },
+      "low_health": { "name": "生命值低" },
+      "low_ammo": { "name": "弹药不足" },
+      "flashed": { "name": "被闪光" },
+      "burning": { "name": "燃烧中" },
+      "smoked": { "name": "在烟雾中" },
+      "has_bomb": { "name": "携带炸弹" },
+      "bomb_planted": { "name": "炸弹已安放" },
+      "spectated_player": { "name": "被观察玩家" },
+      "using_spectated_player_data": { "name": "正在发布被观察玩家数据" },
+      "ignored_spectated_player": { "name": "已忽略被观察玩家" },
+      "player_data_stale": { "name": "玩家数据已过期" },
+      "spectated_player_data_available": { "name": "被观察玩家数据可用" },
+      "spectated_alive": { "name": "被观察者存活" },
+      "spectated_low_health": { "name": "被观察者生命值低" },
+      "spectated_low_ammo": { "name": "被观察者弹药不足" }
+    },
+    "switch": {
+      "use_spectated_player_data": { "name": "发布被观察玩家的数据" }
+    }
+  }
+}

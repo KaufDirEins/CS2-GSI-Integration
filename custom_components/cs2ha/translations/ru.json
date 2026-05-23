@@ -1,0 +1,130 @@
+{
+  "title": "Counter Strike 2 Stats",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Настройка Counter Strike 2 Stats",
+        "description": "Подключите Counter Strike 2 Stats напрямую к Home Assistant без MQTT.",
+        "data": {
+          "name": "Название устройства",
+          "gsi_token": "GSI-токен",
+          "auto_generate_token": "Сгенерировать токен автоматически",
+          "use_spectated_player_data": "Публиковать данные наблюдаемого игрока",
+          "low_health_threshold": "Порог низкого здоровья",
+          "low_ammo_threshold": "Порог низкого боезапаса"
+        },
+        "data_description": {
+          "gsi_token": "Оставьте пустым для автоматической генерации стабильного токена."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметры Counter Strike 2 Stats",
+        "description": "Скачать конфиг GSI: [С токеном]({download_url}) | [Без токена]({download_no_token_url})",
+        "data": {
+          "token_action": "Действие с токеном",
+          "use_spectated_player_data": "Публиковать данные наблюдаемого игрока",
+          "low_health_threshold": "Порог низкого здоровья",
+          "low_ammo_threshold": "Порог низкого боезапаса"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": { "name": "Последнее обновление" },
+      "payload_counter": { "name": "Счётчик полезных нагрузок" },
+      "blocks_seen": { "name": "Замечено блоков GSI" },
+      "known_blocks": { "name": "Известные блоки GSI" },
+      "provider_steamid": { "name": "SteamID провайдера" },
+      "reported_player_name": { "name": "Зарегистрированный игрок" },
+      "reported_player_steamid": { "name": "SteamID зарегистрированного игрока" },
+      "player_data_source": { "name": "Источник данных игрока" },
+      "spectated_player_data_source": { "name": "Источник данных наблюдаемого игрока" },
+      "timer_source": { "name": "Источник таймера" },
+      "map_name": { "name": "Карта" },
+      "map_mode": { "name": "Режим" },
+      "map_phase": { "name": "Фаза карты" },
+      "map_round": { "name": "Раунд карты" },
+      "round_phase": { "name": "Фаза раунда" },
+      "round_win_team": { "name": "Победившая команда раунда" },
+      "phase": { "name": "Фаза" },
+      "phase_ends_in_seconds": { "name": "Фаза завершится через" },
+      "phase_ends_at": { "name": "Фаза завершится в" },
+      "scoreline": { "name": "Счёт" },
+      "ct_score": { "name": "Очки КТ" },
+      "t_score": { "name": "Очки Т" },
+      "ct_alive": { "name": "КТ живы" },
+      "t_alive": { "name": "Т живы" },
+      "ct_health_total": { "name": "Суммарное здоровье КТ" },
+      "t_health_total": { "name": "Суммарное здоровье Т" },
+      "alive_total": { "name": "Живых игроков" },
+      "alive_advantage": { "name": "Преимущество по числу живых" },
+      "clutch_state": { "name": "Состояние клатча" },
+      "player_name": { "name": "Имя игрока" },
+      "player_team": { "name": "Команда игрока" },
+      "player_activity": { "name": "Активность игрока" },
+      "health": { "name": "Здоровье" },
+      "armor": { "name": "Броня" },
+      "money": { "name": "Деньги" },
+      "equipment_value": { "name": "Стоимость снаряжения" },
+      "flashed_percent": { "name": "Процент ослепления" },
+      "burning_percent": { "name": "Процент горения" },
+      "smoked_percent": { "name": "Процент задымления" },
+      "round_kills": { "name": "Убийства за раунд" },
+      "round_headshots": { "name": "Хэдшоты за раунд" },
+      "match_kills": { "name": "Убийства за матч" },
+      "match_deaths": { "name": "Смерти за матч" },
+      "match_mvps": { "name": "MVP за матч" },
+      "active_weapon_display": { "name": "Активное оружие" },
+      "active_weapon_ammo_clip": { "name": "Магазин активного оружия" },
+      "active_weapon_ammo_reserve": { "name": "Резерв активного оружия" },
+      "bomb_state": { "name": "Состояние бомбы" },
+      "bomb_timer_seconds": { "name": "Таймер бомбы" },
+      "bomb_ends_at": { "name": "Бомба взорвётся в" },
+      "bomb_site": { "name": "Место закладки бомбы" },
+      "last_bomb_event": { "name": "Последнее событие с бомбой" },
+      "spectated_player_name": { "name": "Имя наблюдаемого игрока" },
+      "spectated_player_team": { "name": "Команда наблюдаемого игрока" },
+      "spectated_health": { "name": "Здоровье наблюдаемого" },
+      "spectated_armor": { "name": "Броня наблюдаемого" },
+      "spectated_money": { "name": "Деньги наблюдаемого" },
+      "spectated_active_weapon_display": { "name": "Активное оружие наблюдаемого" },
+      "spectated_active_weapon_ammo_clip": { "name": "Магазин активного оружия наблюдаемого" }
+    },
+    "binary_sensor": {
+      "provider_available": { "name": "Блок провайдера" },
+      "map_available": { "name": "Блок карты" },
+      "round_available": { "name": "Блок раунда" },
+      "player_available": { "name": "Блок игрока" },
+      "phase_countdowns_available": { "name": "Блок обратного отсчёта фазы" },
+      "bomb_block_available": { "name": "Блок бомбы" },
+      "allplayers_available": { "name": "Блок всех игроков" },
+      "allgrenades_available": { "name": "Блок всех гранат" },
+      "phase_timer_available": { "name": "Таймер фазы доступен" },
+      "bomb_timer_available": { "name": "Таймер бомбы доступен" },
+      "alive": { "name": "Жив" },
+      "low_health": { "name": "Низкое здоровье" },
+      "low_ammo": { "name": "Мало патронов" },
+      "flashed": { "name": "Ослеплён" },
+      "burning": { "name": "Горит" },
+      "smoked": { "name": "В дыму" },
+      "has_bomb": { "name": "Несёт бомбу" },
+      "bomb_planted": { "name": "Бомба заложена" },
+      "spectated_player": { "name": "Наблюдаемый игрок" },
+      "using_spectated_player_data": { "name": "Данные наблюдаемого игрока публикуются" },
+      "ignored_spectated_player": { "name": "Наблюдаемый игрок проигнорирован" },
+      "player_data_stale": { "name": "Данные игрока устарели" },
+      "spectated_player_data_available": { "name": "Данные наблюдаемого игрока доступны" },
+      "spectated_alive": { "name": "Наблюдаемый жив" },
+      "spectated_low_health": { "name": "Низкое здоровье наблюдаемого" },
+      "spectated_low_ammo": { "name": "Мало патронов у наблюдаемого" }
+    },
+    "switch": {
+      "use_spectated_player_data": { "name": "Публиковать данные наблюдаемого игрока" }
+    }
+  }
+}

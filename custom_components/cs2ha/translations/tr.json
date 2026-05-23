@@ -1,0 +1,130 @@
+{
+  "title": "Counter Strike 2 Stats",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Counter Strike 2 Stats Kurulumu",
+        "description": "Counter Strike 2 Stats'yi MQTT olmadan doğrudan Home Assistant'a bağlayın.",
+        "data": {
+          "name": "Cihaz adı",
+          "gsi_token": "GSI Jetonu",
+          "auto_generate_token": "Jetonu otomatik oluştur",
+          "use_spectated_player_data": "İzlenen oyuncu verilerini yayınla",
+          "low_health_threshold": "Düşük can eşiği",
+          "low_ammo_threshold": "Düşük mermi eşiği"
+        },
+        "data_description": {
+          "gsi_token": "Kararlı bir jeton otomatik olarak oluşturulmak için boş bırakın."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Counter Strike 2 Stats Seçenekleri",
+        "description": "GSI yapılandırmasını indir: [Jetonlu]({download_url}) | [Jetonsuz]({download_no_token_url})",
+        "data": {
+          "token_action": "Jeton işlemi",
+          "use_spectated_player_data": "İzlenen oyuncu verilerini yayınla",
+          "low_health_threshold": "Düşük can eşiği",
+          "low_ammo_threshold": "Düşük mermi eşiği"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": { "name": "Son güncelleme" },
+      "payload_counter": { "name": "Payload sayacı" },
+      "blocks_seen": { "name": "Görülen GSI blokları" },
+      "known_blocks": { "name": "Bilinen GSI blokları" },
+      "provider_steamid": { "name": "Sağlayıcı SteamID" },
+      "reported_player_name": { "name": "Bildirilen oyuncu" },
+      "reported_player_steamid": { "name": "Bildirilen oyuncu SteamID" },
+      "player_data_source": { "name": "Oyuncu veri kaynağı" },
+      "spectated_player_data_source": { "name": "İzlenen oyuncu veri kaynağı" },
+      "timer_source": { "name": "Zamanlayıcı kaynağı" },
+      "map_name": { "name": "Harita" },
+      "map_mode": { "name": "Mod" },
+      "map_phase": { "name": "Harita aşaması" },
+      "map_round": { "name": "Harita turu" },
+      "round_phase": { "name": "Tur aşaması" },
+      "round_win_team": { "name": "Turu kazanan takım" },
+      "phase": { "name": "Aşama" },
+      "phase_ends_in_seconds": { "name": "Aşama bitimine kalan süre" },
+      "phase_ends_at": { "name": "Aşama bitiş saati" },
+      "scoreline": { "name": "Skor" },
+      "ct_score": { "name": "CT puanı" },
+      "t_score": { "name": "T puanı" },
+      "ct_alive": { "name": "Hayatta CT" },
+      "t_alive": { "name": "Hayatta T" },
+      "ct_health_total": { "name": "CT toplam canı" },
+      "t_health_total": { "name": "T toplam canı" },
+      "alive_total": { "name": "Hayatta oyuncu sayısı" },
+      "alive_advantage": { "name": "Hayatta kalma avantajı" },
+      "clutch_state": { "name": "Clutch durumu" },
+      "player_name": { "name": "Oyuncu adı" },
+      "player_team": { "name": "Oyuncu takımı" },
+      "player_activity": { "name": "Oyuncu aktivitesi" },
+      "health": { "name": "Can" },
+      "armor": { "name": "Zırh" },
+      "money": { "name": "Para" },
+      "equipment_value": { "name": "Ekipman değeri" },
+      "flashed_percent": { "name": "Flaş yüzdesi" },
+      "burning_percent": { "name": "Yanma yüzdesi" },
+      "smoked_percent": { "name": "Duman yüzdesi" },
+      "round_kills": { "name": "Turdaki öldürmeler" },
+      "round_headshots": { "name": "Turdaki headshot'lar" },
+      "match_kills": { "name": "Maçtaki öldürmeler" },
+      "match_deaths": { "name": "Maçtaki ölümler" },
+      "match_mvps": { "name": "Maçtaki MVP'ler" },
+      "active_weapon_display": { "name": "Aktif silah" },
+      "active_weapon_ammo_clip": { "name": "Aktif silah şarjörü" },
+      "active_weapon_ammo_reserve": { "name": "Aktif silah yedek mermisi" },
+      "bomb_state": { "name": "Bomba durumu" },
+      "bomb_timer_seconds": { "name": "Bomba zamanlayıcısı" },
+      "bomb_ends_at": { "name": "Bomba patlama saati" },
+      "bomb_site": { "name": "Bomba bölgesi" },
+      "last_bomb_event": { "name": "Son bomba olayı" },
+      "spectated_player_name": { "name": "İzlenen oyuncu adı" },
+      "spectated_player_team": { "name": "İzlenen oyuncu takımı" },
+      "spectated_health": { "name": "İzlenen oyuncunun canı" },
+      "spectated_armor": { "name": "İzlenen oyuncunun zırhı" },
+      "spectated_money": { "name": "İzlenen oyuncunun parası" },
+      "spectated_active_weapon_display": { "name": "İzlenen oyuncunun aktif silahı" },
+      "spectated_active_weapon_ammo_clip": { "name": "İzlenen oyuncunun aktif silah şarjörü" }
+    },
+    "binary_sensor": {
+      "provider_available": { "name": "Sağlayıcı bloğu" },
+      "map_available": { "name": "Harita bloğu" },
+      "round_available": { "name": "Tur bloğu" },
+      "player_available": { "name": "Oyuncu bloğu" },
+      "phase_countdowns_available": { "name": "Aşama geri sayım bloğu" },
+      "bomb_block_available": { "name": "Bomba bloğu" },
+      "allplayers_available": { "name": "Tüm oyuncular bloğu" },
+      "allgrenades_available": { "name": "Tüm el bombaları bloğu" },
+      "phase_timer_available": { "name": "Aşama zamanlayıcısı mevcut" },
+      "bomb_timer_available": { "name": "Bomba zamanlayıcısı mevcut" },
+      "alive": { "name": "Hayatta" },
+      "low_health": { "name": "Düşük can" },
+      "low_ammo": { "name": "Az mermi" },
+      "flashed": { "name": "Flaşlandı" },
+      "burning": { "name": "Yanıyor" },
+      "smoked": { "name": "Dumanda" },
+      "has_bomb": { "name": "Bombayı taşıyor" },
+      "bomb_planted": { "name": "Bomba yerleştirildi" },
+      "spectated_player": { "name": "İzlenen oyuncu" },
+      "using_spectated_player_data": { "name": "İzlenen oyuncu verileri yayınlanıyor" },
+      "ignored_spectated_player": { "name": "İzlenen oyuncu yoksayıldı" },
+      "player_data_stale": { "name": "Oyuncu verileri güncel değil" },
+      "spectated_player_data_available": { "name": "İzlenen oyuncu verileri mevcut" },
+      "spectated_alive": { "name": "İzlenen oyuncu hayatta" },
+      "spectated_low_health": { "name": "İzlenen oyuncunun canı düşük" },
+      "spectated_low_ammo": { "name": "İzlenen oyuncunun mermisi az" }
+    },
+    "switch": {
+      "use_spectated_player_data": { "name": "İzlenen oyuncu verilerini yayınla" }
+    }
+  }
+}

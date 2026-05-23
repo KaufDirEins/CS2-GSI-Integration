@@ -1,0 +1,130 @@
+{
+  "title": "Counter Strike 2 Stats",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Counter Strike 2 Stats 설정",
+        "description": "MQTT 없이 Counter Strike 2 Stats를 Home Assistant에 직접 연결합니다.",
+        "data": {
+          "name": "장치 이름",
+          "gsi_token": "GSI 토큰",
+          "auto_generate_token": "토큰 자동 생성",
+          "use_spectated_player_data": "관전 중인 플레이어 데이터 게시",
+          "low_health_threshold": "낮은 체력 임계값",
+          "low_ammo_threshold": "낮은 탄약 임계값"
+        },
+        "data_description": {
+          "gsi_token": "안정적인 토큰을 자동으로 생성하려면 비워 두세요."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Counter Strike 2 Stats 옵션",
+        "description": "GSI 설정 다운로드: [토큰 포함]({download_url}) | [토큰 없이]({download_no_token_url})",
+        "data": {
+          "token_action": "토큰 작업",
+          "use_spectated_player_data": "관전 중인 플레이어 데이터 게시",
+          "low_health_threshold": "낮은 체력 임계값",
+          "low_ammo_threshold": "낮은 탄약 임계값"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": { "name": "마지막 업데이트" },
+      "payload_counter": { "name": "페이로드 카운터" },
+      "blocks_seen": { "name": "감지된 GSI 블록" },
+      "known_blocks": { "name": "알려진 GSI 블록" },
+      "provider_steamid": { "name": "제공자 SteamID" },
+      "reported_player_name": { "name": "보고된 플레이어" },
+      "reported_player_steamid": { "name": "보고된 플레이어 SteamID" },
+      "player_data_source": { "name": "플레이어 데이터 소스" },
+      "spectated_player_data_source": { "name": "관전 플레이어 데이터 소스" },
+      "timer_source": { "name": "타이머 소스" },
+      "map_name": { "name": "맵" },
+      "map_mode": { "name": "모드" },
+      "map_phase": { "name": "맵 페이즈" },
+      "map_round": { "name": "맵 라운드" },
+      "round_phase": { "name": "라운드 페이즈" },
+      "round_win_team": { "name": "라운드 승리 팀" },
+      "phase": { "name": "페이즈" },
+      "phase_ends_in_seconds": { "name": "페이즈 종료까지" },
+      "phase_ends_at": { "name": "페이즈 종료 시각" },
+      "scoreline": { "name": "스코어" },
+      "ct_score": { "name": "CT 점수" },
+      "t_score": { "name": "T 점수" },
+      "ct_alive": { "name": "CT 생존 수" },
+      "t_alive": { "name": "T 생존 수" },
+      "ct_health_total": { "name": "CT 총 체력" },
+      "t_health_total": { "name": "T 총 체력" },
+      "alive_total": { "name": "생존 플레이어 수" },
+      "alive_advantage": { "name": "생존 우위" },
+      "clutch_state": { "name": "클러치 상태" },
+      "player_name": { "name": "플레이어 이름" },
+      "player_team": { "name": "플레이어 팀" },
+      "player_activity": { "name": "플레이어 활동" },
+      "health": { "name": "체력" },
+      "armor": { "name": "방어구" },
+      "money": { "name": "돈" },
+      "equipment_value": { "name": "장비 가치" },
+      "flashed_percent": { "name": "섬광 비율" },
+      "burning_percent": { "name": "화염 비율" },
+      "smoked_percent": { "name": "연막 비율" },
+      "round_kills": { "name": "라운드 킬 수" },
+      "round_headshots": { "name": "라운드 헤드샷 수" },
+      "match_kills": { "name": "매치 킬 수" },
+      "match_deaths": { "name": "매치 사망 수" },
+      "match_mvps": { "name": "매치 MVP 수" },
+      "active_weapon_display": { "name": "현재 무기" },
+      "active_weapon_ammo_clip": { "name": "현재 무기 탄창" },
+      "active_weapon_ammo_reserve": { "name": "현재 무기 예비 탄약" },
+      "bomb_state": { "name": "폭탄 상태" },
+      "bomb_timer_seconds": { "name": "폭탄 타이머" },
+      "bomb_ends_at": { "name": "폭탄 폭발 시각" },
+      "bomb_site": { "name": "폭탄 설치 사이트" },
+      "last_bomb_event": { "name": "마지막 폭탄 이벤트" },
+      "spectated_player_name": { "name": "관전 플레이어 이름" },
+      "spectated_player_team": { "name": "관전 플레이어 팀" },
+      "spectated_health": { "name": "관전 중 체력" },
+      "spectated_armor": { "name": "관전 중 방어구" },
+      "spectated_money": { "name": "관전 중 돈" },
+      "spectated_active_weapon_display": { "name": "관전 중 현재 무기" },
+      "spectated_active_weapon_ammo_clip": { "name": "관전 중 현재 무기 탄창" }
+    },
+    "binary_sensor": {
+      "provider_available": { "name": "제공자 블록" },
+      "map_available": { "name": "맵 블록" },
+      "round_available": { "name": "라운드 블록" },
+      "player_available": { "name": "플레이어 블록" },
+      "phase_countdowns_available": { "name": "페이즈 카운트다운 블록" },
+      "bomb_block_available": { "name": "폭탄 블록" },
+      "allplayers_available": { "name": "전체 플레이어 블록" },
+      "allgrenades_available": { "name": "전체 수류탄 블록" },
+      "phase_timer_available": { "name": "페이즈 타이머 사용 가능" },
+      "bomb_timer_available": { "name": "폭탄 타이머 사용 가능" },
+      "alive": { "name": "생존 중" },
+      "low_health": { "name": "체력 부족" },
+      "low_ammo": { "name": "탄약 부족" },
+      "flashed": { "name": "섬광에 당함" },
+      "burning": { "name": "화염 중" },
+      "smoked": { "name": "연막 속" },
+      "has_bomb": { "name": "폭탄 소지" },
+      "bomb_planted": { "name": "폭탄 설치됨" },
+      "spectated_player": { "name": "관전 중인 플레이어" },
+      "using_spectated_player_data": { "name": "관전 플레이어 데이터 게시 중" },
+      "ignored_spectated_player": { "name": "관전 플레이어 무시됨" },
+      "player_data_stale": { "name": "플레이어 데이터 만료됨" },
+      "spectated_player_data_available": { "name": "관전 플레이어 데이터 사용 가능" },
+      "spectated_alive": { "name": "관전 플레이어 생존 중" },
+      "spectated_low_health": { "name": "관전 플레이어 체력 부족" },
+      "spectated_low_ammo": { "name": "관전 플레이어 탄약 부족" }
+    },
+    "switch": {
+      "use_spectated_player_data": { "name": "관전 중인 플레이어 데이터 게시" }
+    }
+  }
+}

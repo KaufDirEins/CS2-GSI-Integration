@@ -1,0 +1,130 @@
+{
+  "title": "Counter Strike 2 Stats",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configuración de Counter Strike 2 Stats",
+        "description": "Conecta Counter Strike 2 Stats directamente con Home Assistant sin MQTT.",
+        "data": {
+          "name": "Nombre del dispositivo",
+          "gsi_token": "Token GSI",
+          "auto_generate_token": "Generar token automáticamente",
+          "use_spectated_player_data": "Publicar datos del jugador observado",
+          "low_health_threshold": "Umbral de salud baja",
+          "low_ammo_threshold": "Umbral de munición baja"
+        },
+        "data_description": {
+          "gsi_token": "Dejar vacío para generar automáticamente un token estable."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de Counter Strike 2 Stats",
+        "description": "Descargar config GSI: [Con token]({download_url}) | [Sin token]({download_no_token_url})",
+        "data": {
+          "token_action": "Acción del token",
+          "use_spectated_player_data": "Publicar datos del jugador observado",
+          "low_health_threshold": "Umbral de salud baja",
+          "low_ammo_threshold": "Umbral de munición baja"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": { "name": "Última actualización" },
+      "payload_counter": { "name": "Contador de payloads" },
+      "blocks_seen": { "name": "Bloques GSI detectados" },
+      "known_blocks": { "name": "Bloques GSI conocidos" },
+      "provider_steamid": { "name": "SteamID del proveedor" },
+      "reported_player_name": { "name": "Jugador reportado" },
+      "reported_player_steamid": { "name": "SteamID del jugador reportado" },
+      "player_data_source": { "name": "Fuente de datos del jugador" },
+      "spectated_player_data_source": { "name": "Fuente de datos del jugador observado" },
+      "timer_source": { "name": "Fuente del temporizador" },
+      "map_name": { "name": "Mapa" },
+      "map_mode": { "name": "Modo" },
+      "map_phase": { "name": "Fase del mapa" },
+      "map_round": { "name": "Ronda del mapa" },
+      "round_phase": { "name": "Fase de la ronda" },
+      "round_win_team": { "name": "Equipo ganador de la ronda" },
+      "phase": { "name": "Fase" },
+      "phase_ends_in_seconds": { "name": "La fase termina en" },
+      "phase_ends_at": { "name": "La fase termina a las" },
+      "scoreline": { "name": "Marcador" },
+      "ct_score": { "name": "Puntos CT" },
+      "t_score": { "name": "Puntos T" },
+      "ct_alive": { "name": "CT con vida" },
+      "t_alive": { "name": "T con vida" },
+      "ct_health_total": { "name": "Salud total CT" },
+      "t_health_total": { "name": "Salud total T" },
+      "alive_total": { "name": "Jugadores con vida" },
+      "alive_advantage": { "name": "Ventaja de supervivencia" },
+      "clutch_state": { "name": "Estado de clutch" },
+      "player_name": { "name": "Nombre del jugador" },
+      "player_team": { "name": "Equipo del jugador" },
+      "player_activity": { "name": "Actividad del jugador" },
+      "health": { "name": "Salud" },
+      "armor": { "name": "Armadura" },
+      "money": { "name": "Dinero" },
+      "equipment_value": { "name": "Valor del equipamiento" },
+      "flashed_percent": { "name": "Porcentaje cegado" },
+      "burning_percent": { "name": "Porcentaje en llamas" },
+      "smoked_percent": { "name": "Porcentaje en humo" },
+      "round_kills": { "name": "Bajas en la ronda" },
+      "round_headshots": { "name": "Headshots en la ronda" },
+      "match_kills": { "name": "Bajas en el partido" },
+      "match_deaths": { "name": "Muertes en el partido" },
+      "match_mvps": { "name": "MVPs en el partido" },
+      "active_weapon_display": { "name": "Arma activa" },
+      "active_weapon_ammo_clip": { "name": "Cargador del arma activa" },
+      "active_weapon_ammo_reserve": { "name": "Reserva del arma activa" },
+      "bomb_state": { "name": "Estado de la bomba" },
+      "bomb_timer_seconds": { "name": "Temporizador de la bomba" },
+      "bomb_ends_at": { "name": "La bomba explota a las" },
+      "bomb_site": { "name": "Sitio de la bomba" },
+      "last_bomb_event": { "name": "Último evento de bomba" },
+      "spectated_player_name": { "name": "Nombre del jugador observado" },
+      "spectated_player_team": { "name": "Equipo del jugador observado" },
+      "spectated_health": { "name": "Salud del observado" },
+      "spectated_armor": { "name": "Armadura del observado" },
+      "spectated_money": { "name": "Dinero del observado" },
+      "spectated_active_weapon_display": { "name": "Arma activa del observado" },
+      "spectated_active_weapon_ammo_clip": { "name": "Cargador del arma activa del observado" }
+    },
+    "binary_sensor": {
+      "provider_available": { "name": "Bloque de proveedor" },
+      "map_available": { "name": "Bloque de mapa" },
+      "round_available": { "name": "Bloque de ronda" },
+      "player_available": { "name": "Bloque de jugador" },
+      "phase_countdowns_available": { "name": "Bloque de cuenta regresiva de fase" },
+      "bomb_block_available": { "name": "Bloque de bomba" },
+      "allplayers_available": { "name": "Bloque de todos los jugadores" },
+      "allgrenades_available": { "name": "Bloque de todas las granadas" },
+      "phase_timer_available": { "name": "Temporizador de fase disponible" },
+      "bomb_timer_available": { "name": "Temporizador de bomba disponible" },
+      "alive": { "name": "Con vida" },
+      "low_health": { "name": "Salud baja" },
+      "low_ammo": { "name": "Munición baja" },
+      "flashed": { "name": "Cegado" },
+      "burning": { "name": "En llamas" },
+      "smoked": { "name": "En humo" },
+      "has_bomb": { "name": "Lleva la bomba" },
+      "bomb_planted": { "name": "Bomba plantada" },
+      "spectated_player": { "name": "Jugador observado" },
+      "using_spectated_player_data": { "name": "Publicando datos del jugador observado" },
+      "ignored_spectated_player": { "name": "Jugador observado ignorado" },
+      "player_data_stale": { "name": "Datos del jugador desactualizados" },
+      "spectated_player_data_available": { "name": "Datos del jugador observado disponibles" },
+      "spectated_alive": { "name": "Observado con vida" },
+      "spectated_low_health": { "name": "Salud baja del observado" },
+      "spectated_low_ammo": { "name": "Munición baja del observado" }
+    },
+    "switch": {
+      "use_spectated_player_data": { "name": "Publicar datos del jugador observado" }
+    }
+  }
+}
