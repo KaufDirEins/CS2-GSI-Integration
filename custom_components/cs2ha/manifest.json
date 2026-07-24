@@ -1,13 +1,13 @@
 {
   "domain": "cs2ha",
   "name": "Counter Strike 2 Stats",
-  "version": "1.0.0",
-  "config_flow": true,
-  "documentation": "https://github.com/KaufDirEins/cs2ha-native-integration",
-  "issue_tracker": "https://github.com/KaufDirEins/cs2ha-native-integration/issues",
   "codeowners": ["@KaufDirEins"],
+  "config_flow": true,
+  "documentation": "https://github.com/KaufDirEins/CS2-GSI-Integration",
   "integration_type": "service",
   "iot_class": "local_push",
+  "issue_tracker": "https://github.com/KaufDirEins/CS2-GSI-Integration/issues",
+  "requirements": [],
   "single_config_entry": true,
-  "requirements": []
+  "version": "1.0.1"
 }

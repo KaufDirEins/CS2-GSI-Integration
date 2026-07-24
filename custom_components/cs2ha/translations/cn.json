@@ -6,12 +6,13 @@
         "title": "Counter Strike 2 Stats 设置",
         "description": "无需 MQTT，将 Counter Strike 2 Stats 直接连接到 Home Assistant。",
         "data": {
-          "name": "设备名称",
+          "name": "集成名称",
           "gsi_token": "GSI 令牌",
           "auto_generate_token": "自动生成令牌",
           "use_spectated_player_data": "发布被观察玩家的数据",
           "low_health_threshold": "低生命值阈值",
-          "low_ammo_threshold": "低弹药阈值"
+          "low_ammo_threshold": "低弹药阈值",
+          "estimate_timers": "估算缺失的计时器（实验性）"
         },
         "data_description": {
           "gsi_token": "留空以自动生成稳定令牌。"
@@ -28,7 +29,8 @@
           "token_action": "令牌操作",
           "use_spectated_player_data": "发布被观察玩家的数据",
           "low_health_threshold": "低生命值阈值",
-          "low_ammo_threshold": "低弹药阈值"
+          "low_ammo_threshold": "低弹药阈值",
+          "estimate_timers": "估算缺失的计时器（实验性）"
         }
       }
     }

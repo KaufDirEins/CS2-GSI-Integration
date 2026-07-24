@@ -6,12 +6,13 @@
         "title": "Counter Strike 2 Stats セットアップ",
         "description": "MQTTなしでCounter Strike 2 StatsをHome Assistantに直接接続します。",
         "data": {
-          "name": "デバイス名",
+          "name": "統合名",
           "gsi_token": "GSIトークン",
           "auto_generate_token": "トークンを自動生成する",
           "use_spectated_player_data": "観戦プレイヤーデータを公開する",
           "low_health_threshold": "低体力のしきい値",
-          "low_ammo_threshold": "弾薬不足のしきい値"
+          "low_ammo_threshold": "弾薬不足のしきい値",
+          "estimate_timers": "不足しているタイマーを推定（実験的）"
         },
         "data_description": {
           "gsi_token": "空白のままにすると、安定したトークンが自動的に生成されます。"
@@ -28,7 +29,8 @@
           "token_action": "トークン操作",
           "use_spectated_player_data": "観戦プレイヤーデータを公開する",
           "low_health_threshold": "低体力のしきい値",
-          "low_ammo_threshold": "弾薬不足のしきい値"
+          "low_ammo_threshold": "弾薬不足のしきい値",
+          "estimate_timers": "不足しているタイマーを推定（実験的）"
         }
       }
     }

@@ -10,18 +10,17 @@ CS2 GSI Integration is an independent community project. It is not affiliated wi
 - Keeps player data and spectated player data separated.
 - Generates the CS2 `gamestate_integration` CFG with or without token.
 - Uses a generated webhook ID and optional GSI token for security.
-- Keeps timer data honest: no guessed bomb or round timers.
-- Provides English and German Home Assistant translations.
+- Uses official timer data by default, with optional experimental estimates.
+- Provides localized Home Assistant setup and entity names.
 
 ## 📱 Devices & Entities
 
-The integration creates multiple devices in Home Assistant to cleanly separate the incoming data:
+The integration creates five devices in Home Assistant to cleanly separate the incoming data:
 
-- **CS2 GSI Integration**: Bridge diagnostics, webhook statistics, and connection availability.
-- **CS2 GSI Integration**: Your own player's data (Health, Armor, Weapons, Ammo, Stats, Match Kills).
-- **CS2 GSI Integration Spectated**: Data for the player you are currently spectating (can be toggled on/off via a Switch entity).
-- **CS2 GSI Integration Round**: Round phase, bomb status, bomb timer, map name, phase countdowns.
-- **CS2 GSI Integration CT** & **CS2 GSI Integration T**: Team scores, players alive, total team health, and alive advantage.
+- **Counter Strike 2 Stats**: Your own player's data (health, armor, weapons, ammo, and match stats).
+- **Counter Strike 2 Stats Spectated**: Data for the player you are currently spectating.
+- **Counter Strike 2 Stats Round**: Round, map, bomb, timer, payload, and GSI block diagnostics.
+- **Counter Strike 2 Stats CT** and **Counter Strike 2 Stats T**: Team scores, players alive, and total team health.
 
 ## 📦 Installation With HACS
 
@@ -33,6 +32,8 @@ The integration creates multiple devices in Home Assistant to cleanly separate t
 4. Install `Counter Strike 2 Stats`.
 5. Restart Home Assistant.
 6. Add `Counter Strike 2 Stats` from `Settings -> Devices & services`.
+
+Home Assistant 2026.3.0 or newer is required.
 
 ## 🛠️ Manual Installation
 
@@ -55,8 +56,17 @@ Restart Home Assistant and add the integration from `Settings -> Devices & servi
 After setup, download the generated GSI config file:
 
 1. Go to **Settings → Devices & Services → Counter Strike 2 Stats → Configure**.
-2. Click the **"With token"** or **"Without token"** download link in the options dialog.
+2. Right-click the **"With token"** or **"Without token"** link shown above
+   the options and select **"Save link as..."**.
 3. Copy the downloaded CFG to the CS2 machine.
+
+Download links are authenticated, expire after five minutes, and stop working
+after a Home Assistant restart. Reopen **Configure** to generate fresh links.
+The no-token file works only when GSI token authentication is disabled.
+
+A normal left-click can return to the Home Assistant dashboard when Home
+Assistant is accessed through some HTTPS reverse-proxy configurations. In that
+case, use **"Save link as..."**; the generated download link itself is valid.
 
 **Windows Path:**
 ```text
@@ -89,13 +99,17 @@ Use token authentication unless you are testing on a trusted local network.
 
 CS2 does not always send `phase_countdowns`. Valve documents that block as valid for GOTV or spectator contexts.
 
-When CS2 does not send official timer data:
+By default, when CS2 does not send official timer data:
 
 - bomb timer is unavailable
 - phase timer is unavailable
 - timer source is `unavailable`
 - no estimated timer is generated
 
+The optional **Estimate missing timers (Experimental)** setting enables local
+fallback estimates. It assumes a 40-second bomb timer, 115-second live round,
+and 15-second freezetime. Estimated values use `estimated` as their timer
+source and may differ on custom servers.
 
 ## 🧑‍💻 Development
 

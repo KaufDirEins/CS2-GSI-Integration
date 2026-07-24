@@ -6,12 +6,13 @@
         "title": "Konfiguracja Counter Strike 2 Stats",
         "description": "Połącz Counter Strike 2 Stats bezpośrednio z Home Assistant bez MQTT.",
         "data": {
-          "name": "Nazwa urządzenia",
+          "name": "Nazwa integracji",
           "gsi_token": "Token GSI",
           "auto_generate_token": "Generuj token automatycznie",
           "use_spectated_player_data": "Publikuj dane obserwowanego gracza",
           "low_health_threshold": "Próg niskiego zdrowia",
-          "low_ammo_threshold": "Próg niskiej amunicji"
+          "low_ammo_threshold": "Próg niskiej amunicji",
+          "estimate_timers": "Szacuj brakujące liczniki czasu (Eksperymentalne)"
         },
         "data_description": {
           "gsi_token": "Pozostaw puste, aby automatycznie wygenerować stabilny token."
@@ -28,7 +29,8 @@
           "token_action": "Akcja tokenu",
           "use_spectated_player_data": "Publikuj dane obserwowanego gracza",
           "low_health_threshold": "Próg niskiego zdrowia",
-          "low_ammo_threshold": "Próg niskiej amunicji"
+          "low_ammo_threshold": "Próg niskiej amunicji",
+          "estimate_timers": "Szacuj brakujące liczniki czasu (Eksperymentalne)"
         }
       }
     }

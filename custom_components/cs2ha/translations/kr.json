@@ -6,12 +6,13 @@
         "title": "Counter Strike 2 Stats 설정",
         "description": "MQTT 없이 Counter Strike 2 Stats를 Home Assistant에 직접 연결합니다.",
         "data": {
-          "name": "장치 이름",
+          "name": "통합 이름",
           "gsi_token": "GSI 토큰",
           "auto_generate_token": "토큰 자동 생성",
           "use_spectated_player_data": "관전 중인 플레이어 데이터 게시",
           "low_health_threshold": "낮은 체력 임계값",
-          "low_ammo_threshold": "낮은 탄약 임계값"
+          "low_ammo_threshold": "낮은 탄약 임계값",
+          "estimate_timers": "누락된 타이머 추정 (실험적)"
         },
         "data_description": {
           "gsi_token": "안정적인 토큰을 자동으로 생성하려면 비워 두세요."
@@ -28,7 +29,8 @@
           "token_action": "토큰 작업",
           "use_spectated_player_data": "관전 중인 플레이어 데이터 게시",
           "low_health_threshold": "낮은 체력 임계값",
-          "low_ammo_threshold": "낮은 탄약 임계값"
+          "low_ammo_threshold": "낮은 탄약 임계값",
+          "estimate_timers": "누락된 타이머 추정 (실험적)"
         }
       }
     }

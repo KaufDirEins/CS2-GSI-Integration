@@ -5,10 +5,13 @@ try:
     import pytest
     from pytest_homeassistant_custom_component.common import MockConfigEntry
 except ModuleNotFoundError as exc:
-    raise unittest.SkipTest("Home Assistant test dependencies are not installed") from exc
+    raise unittest.SkipTest(
+        "Home Assistant test dependencies are not installed"
+    ) from exc
 
 from custom_components.cs2ha import _handle_webhook
 from custom_components.cs2ha.const import (
+    CONF_ESTIMATE_TIMERS,
     CONF_GSI_TOKEN,
     CONF_LOW_AMMO_THRESHOLD,
     CONF_LOW_HEALTH_THRESHOLD,
@@ -76,6 +79,7 @@ def _add_entry(hass, token: str):
         CONF_USE_SPECTATED_PLAYER_DATA: True,
         CONF_LOW_HEALTH_THRESHOLD: 30,
         CONF_LOW_AMMO_THRESHOLD: 5,
+        CONF_ESTIMATE_TIMERS: False,
     }
     entry = MockConfigEntry(
         domain=DOMAIN,

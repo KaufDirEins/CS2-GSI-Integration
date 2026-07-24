@@ -24,7 +24,7 @@ allgrenades
 
 ## Availability Rules
 
-The integration does not invent restricted or missing data.
+The integration does not invent restricted world, player, bomb, or grenade data.
 
 Context-dependent blocks include:
 
@@ -35,5 +35,9 @@ Context-dependent blocks include:
 - `bomb`
 - positions and forward vectors
 
-Timer sensors are available only when CS2 sends official `phase_countdowns` data in the current payload.
+Official timer sensors are available when CS2 sends `phase_countdowns` in the
+current payload. If the user explicitly enables experimental timer estimates,
+the integration can instead provide local 40-second bomb, 115-second live-round,
+and 15-second freezetime fallbacks. The `timer_source` sensor distinguishes
+`phase_countdowns`, `estimated`, and `unavailable`.
 
