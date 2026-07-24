@@ -7,6 +7,8 @@
 - Aligned timer, device, installation, and architecture documentation with the implementation.
 - Corrected repository metadata and version declarations.
 - Completed translations for the experimental timer option.
+- Added HACS and Hassfest validation workflows.
+- Standardized the local Home Assistant brand icon.
 
 ## 1.0.0
 
