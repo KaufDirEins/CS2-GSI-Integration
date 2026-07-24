@@ -4,24 +4,26 @@ from datetime import timedelta
 from typing import Any
 
 import voluptuous as vol
-
 from homeassistant import config_entries
 from homeassistant.components import webhook
-from homeassistant.helpers.network import NoURLAvailableError, get_url
+from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import callback
+from homeassistant.helpers.network import NoURLAvailableError, get_url
 
 from .const import (
+    CFG_DOWNLOAD_LINK_TTL_MINUTES,
+    CFG_DOWNLOAD_PATH,
     CONF_AUTO_GENERATE_TOKEN,
+    CONF_ESTIMATE_TIMERS,
     CONF_GSI_TOKEN,
     CONF_LOW_AMMO_THRESHOLD,
     CONF_LOW_HEALTH_THRESHOLD,
     CONF_NAME,
     CONF_USE_SPECTATED_PLAYER_DATA,
-    CONF_ESTIMATE_TIMERS,
     CONF_WEBHOOK_ID,
+    DEFAULT_ESTIMATE_TIMERS,
     DEFAULT_LOW_AMMO_THRESHOLD,
     DEFAULT_LOW_HEALTH_THRESHOLD,
-    DEFAULT_ESTIMATE_TIMERS,
     DEFAULT_NAME,
     DOMAIN,
 )
@@ -46,13 +48,19 @@ class Cs2HaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_GSI_TOKEN: token,
             }
             options = {
-                CONF_USE_SPECTATED_PLAYER_DATA: user_input[CONF_USE_SPECTATED_PLAYER_DATA],
+                CONF_USE_SPECTATED_PLAYER_DATA: user_input[
+                    CONF_USE_SPECTATED_PLAYER_DATA
+                ],
                 CONF_LOW_HEALTH_THRESHOLD: user_input[CONF_LOW_HEALTH_THRESHOLD],
                 CONF_LOW_AMMO_THRESHOLD: user_input[CONF_LOW_AMMO_THRESHOLD],
                 CONF_ESTIMATE_TIMERS: user_input[CONF_ESTIMATE_TIMERS],
             }
 
-            return self.async_create_entry(title=user_input[CONF_NAME], data=data, options=options)
+            return self.async_create_entry(
+                title=user_input[CONF_NAME],
+                data=data,
+                options=options,
+            )
 
         return self.async_show_form(
             step_id="user",
@@ -88,13 +96,25 @@ class Cs2HaOptionsFlow(config_entries.OptionsFlowWithReload):
 
             return self.async_create_entry(title="", data=user_input)
 
+        expiration = timedelta(minutes=CFG_DOWNLOAD_LINK_TTL_MINUTES)
         try:
-            base_url = get_url(self.hass, prefer_external=False)
+            base_url = get_url(self.hass, prefer_external=True)
         except NoURLAvailableError:
             base_url = "http://homeassistant.local:8123"
 
-        download_url = f"{base_url}/api/cs2ha/gsi_config.cfg"
-        download_no_token_url = f"{base_url}/api/cs2ha/gsi_config.cfg?token=0"
+        signed_download_path = async_sign_path(
+            self.hass,
+            CFG_DOWNLOAD_PATH,
+            expiration,
+        )
+        signed_no_token_path = async_sign_path(
+            self.hass,
+            f"{CFG_DOWNLOAD_PATH}?token=0",
+            expiration,
+        )
+        base_url = base_url.rstrip("/")
+        download_url = f"{base_url}{signed_download_path}"
+        download_no_token_url = f"{base_url}{signed_no_token_path}"
 
         return self.async_show_form(
             step_id="init",
@@ -113,11 +133,17 @@ def _setup_schema() -> vol.Schema:
             vol.Optional(CONF_GSI_TOKEN, default=""): str,
             vol.Required(CONF_AUTO_GENERATE_TOKEN, default=True): bool,
             vol.Required(CONF_USE_SPECTATED_PLAYER_DATA, default=True): bool,
-            vol.Required(CONF_LOW_HEALTH_THRESHOLD, default=DEFAULT_LOW_HEALTH_THRESHOLD): vol.All(
+            vol.Required(
+                CONF_LOW_HEALTH_THRESHOLD,
+                default=DEFAULT_LOW_HEALTH_THRESHOLD,
+            ): vol.All(
                 vol.Coerce(int),
                 vol.Range(min=1, max=100),
             ),
-            vol.Required(CONF_LOW_AMMO_THRESHOLD, default=DEFAULT_LOW_AMMO_THRESHOLD): vol.All(
+            vol.Required(
+                CONF_LOW_AMMO_THRESHOLD,
+                default=DEFAULT_LOW_AMMO_THRESHOLD,
+            ): vol.All(
                 vol.Coerce(int),
                 vol.Range(min=1, max=200),
             ),
@@ -143,11 +169,17 @@ def _options_schema(options: dict[str, Any]) -> vol.Schema:
             ): bool,
             vol.Required(
                 CONF_LOW_HEALTH_THRESHOLD,
-                default=options.get(CONF_LOW_HEALTH_THRESHOLD, DEFAULT_LOW_HEALTH_THRESHOLD),
+                default=options.get(
+                    CONF_LOW_HEALTH_THRESHOLD,
+                    DEFAULT_LOW_HEALTH_THRESHOLD,
+                ),
             ): vol.All(vol.Coerce(int), vol.Range(min=1, max=100)),
             vol.Required(
                 CONF_LOW_AMMO_THRESHOLD,
-                default=options.get(CONF_LOW_AMMO_THRESHOLD, DEFAULT_LOW_AMMO_THRESHOLD),
+                default=options.get(
+                    CONF_LOW_AMMO_THRESHOLD,
+                    DEFAULT_LOW_AMMO_THRESHOLD,
+                ),
             ): vol.All(vol.Coerce(int), vol.Range(min=1, max=200)),
             vol.Required(
                 CONF_ESTIMATE_TIMERS,

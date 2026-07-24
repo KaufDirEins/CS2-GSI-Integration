@@ -1,25 +1,31 @@
 from __future__ import annotations
 
 from aiohttp import web
-
 from homeassistant.components.http import HomeAssistantView
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
-from .const import CONF_GSI_TOKEN, CONF_WEBHOOK_ID, DOMAIN
-from .core.gsi_config import CONFIG_FILE_NAME, CONFIG_NO_TOKEN_FILE_NAME, build_game_state_config
+from .const import CFG_DOWNLOAD_PATH, CONF_GSI_TOKEN, CONF_WEBHOOK_ID, DOMAIN
+from .core.gsi_config import (
+    CONFIG_FILE_NAME,
+    CONFIG_NO_TOKEN_FILE_NAME,
+    build_game_state_config,
+)
 
 
 class Cs2HaConfigView(HomeAssistantView):
-    url = "/api/cs2ha/gsi_config.cfg"
+    url = CFG_DOWNLOAD_PATH
     name = "api:cs2ha:gsi_config"
-    requires_auth = False
+    requires_auth = True
 
     async def get(self, request: web.Request) -> web.Response:
         hass: HomeAssistant = request.app["hass"]
         entry = next(iter(hass.config_entries.async_entries(DOMAIN)), None)
         if entry is None:
-            return web.Response(status=404, text="Counter Strike 2 Stats entry not found")
+            return web.Response(
+                status=404,
+                text="Counter Strike 2 Stats entry not found",
+            )
 
         include_token = request.query.get("token", "1") != "0"
         token = entry.data.get(CONF_GSI_TOKEN, "") if include_token else ""

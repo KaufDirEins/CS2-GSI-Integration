@@ -6,7 +6,7 @@
         "title": "Counter Strike 2 Stats Setup",
         "description": "Connect Counter Strike 2 Stats directly to Home Assistant without MQTT.",
         "data": {
-          "name": "Device name",
+          "name": "Integration name",
           "gsi_token": "GSI token",
           "auto_generate_token": "Generate token automatically",
           "use_spectated_player_data": "Publish spectated player data",

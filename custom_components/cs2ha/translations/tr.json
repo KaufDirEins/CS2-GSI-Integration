@@ -6,12 +6,13 @@
         "title": "Counter Strike 2 Stats Kurulumu",
         "description": "Counter Strike 2 Stats'yi MQTT olmadan doğrudan Home Assistant'a bağlayın.",
         "data": {
-          "name": "Cihaz adı",
+          "name": "Entegrasyon adı",
           "gsi_token": "GSI Jetonu",
           "auto_generate_token": "Jetonu otomatik oluştur",
           "use_spectated_player_data": "İzlenen oyuncu verilerini yayınla",
           "low_health_threshold": "Düşük can eşiği",
-          "low_ammo_threshold": "Düşük mermi eşiği"
+          "low_ammo_threshold": "Düşük mermi eşiği",
+          "estimate_timers": "Eksik zamanlayıcıları tahmin et (Deneysel)"
         },
         "data_description": {
           "gsi_token": "Kararlı bir jeton otomatik olarak oluşturulmak için boş bırakın."
@@ -28,7 +29,8 @@
           "token_action": "Jeton işlemi",
           "use_spectated_player_data": "İzlenen oyuncu verilerini yayınla",
           "low_health_threshold": "Düşük can eşiği",
-          "low_ammo_threshold": "Düşük mermi eşiği"
+          "low_ammo_threshold": "Düşük mermi eşiği",
+          "estimate_timers": "Eksik zamanlayıcıları tahmin et (Deneysel)"
         }
       }
     }

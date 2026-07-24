@@ -16,6 +16,9 @@ DEFAULT_LOW_HEALTH_THRESHOLD = 30
 DEFAULT_LOW_AMMO_THRESHOLD = 5
 DEFAULT_ESTIMATE_TIMERS = False
 
+CFG_DOWNLOAD_PATH = "/api/cs2ha/gsi_config.cfg"
+CFG_DOWNLOAD_LINK_TTL_MINUTES = 5
+
 PLATFORMS = ["sensor", "binary_sensor", "switch"]
 
 DEVICE_BRIDGE = "bridge"

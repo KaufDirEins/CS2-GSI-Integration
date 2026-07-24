@@ -1,6 +1,6 @@
 [project]
 name = "cs2ha-native-integration"
-version = "0.1.0"
+version = "1.0.1"
 description = "Native Home Assistant custom integration for Counter-Strike 2 Game State Integration."
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
@@ -8,3 +8,4 @@ license = { text = "Apache-2.0" }
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+asyncio_mode = "auto"

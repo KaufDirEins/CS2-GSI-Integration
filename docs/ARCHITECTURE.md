@@ -16,35 +16,35 @@ CS2 GSI POST
 ## Main Parts
 
 ```text
-custom_components/CS2 GSI Integration/config_flow.py
+custom_components/cs2ha/config_flow.py
   UI setup and options.
 
-custom_components/CS2 GSI Integration/__init__.py
+custom_components/cs2ha/__init__.py
   Config entry setup, webhook registration, platform setup.
 
-custom_components/CS2 GSI Integration/http.py
-  Authenticated CFG download view.
+custom_components/cs2ha/http.py
+  Authenticated CFG download view for short-lived signed paths.
 
-custom_components/CS2 GSI Integration/runtime.py
+custom_components/cs2ha/runtime.py
   Runtime state and push updates.
 
-custom_components/CS2 GSI Integration/core/
+custom_components/cs2ha/core/
   Pure CS2 GSI logic ported from the Node bridge.
 
-custom_components/CS2 GSI Integration/sensor.py
-custom_components/CS2 GSI Integration/binary_sensor.py
-custom_components/CS2 GSI Integration/switch.py
+custom_components/cs2ha/sensor.py
+custom_components/cs2ha/binary_sensor.py
+custom_components/cs2ha/switch.py
   Native Home Assistant entities.
 ```
 
 ## Device Model
 
-- `CS2 GSI Integration Bridge`
-- `CS2 GSI Integration`
-- `CS2 GSI Integration Spectated`
-- `CS2 GSI Integration Round`
-- `CS2 GSI Integration CT`
-- `CS2 GSI Integration T`
+- `Counter Strike 2 Stats`
+- `Counter Strike 2 Stats Spectated`
+- `Counter Strike 2 Stats Round`
+- `Counter Strike 2 Stats CT`
+- `Counter Strike 2 Stats T`
 
 Own player data is not overwritten by spectated player data.
+Payload and GSI block diagnostics are attached to the Round device.
 

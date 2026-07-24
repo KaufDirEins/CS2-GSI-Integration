@@ -6,12 +6,13 @@
         "title": "Counter Strike 2 Stats Einrichtung",
         "description": "Counter Strike 2 Stats direkt mit Home Assistant verbinden, ohne MQTT.",
         "data": {
-          "name": "Geraetename",
+          "name": "Integrationsname",
           "gsi_token": "GSI Token",
           "auto_generate_token": "Token automatisch erzeugen",
           "use_spectated_player_data": "Spectated-Player-Daten veroeffentlichen",
           "low_health_threshold": "Low-Health-Schwelle",
-          "low_ammo_threshold": "Low-Ammo-Schwelle"
+          "low_ammo_threshold": "Low-Ammo-Schwelle",
+          "estimate_timers": "Fehlende Timer schaetzen (Experimentell)"
         },
         "data_description": {
           "gsi_token": "Leer lassen, um automatisch einen stabilen Token zu erzeugen."
@@ -28,7 +29,8 @@
           "token_action": "Token-Aktion",
           "use_spectated_player_data": "Spectated-Player-Daten veroeffentlichen",
           "low_health_threshold": "Low-Health-Schwelle",
-          "low_ammo_threshold": "Low-Ammo-Schwelle"
+          "low_ammo_threshold": "Low-Ammo-Schwelle",
+          "estimate_timers": "Fehlende Timer schaetzen (Experimentell)"
         }
       }
     }
