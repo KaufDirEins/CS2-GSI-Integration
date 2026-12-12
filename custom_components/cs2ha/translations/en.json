@@ -1,0 +1,133 @@
+{
+  "title": "Counter Strike 2 Stats",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Counter Strike 2 Stats Setup",
+        "description": "Connect Counter Strike 2 Stats directly to Home Assistant without MQTT.",
+        "data": {
+          "name": "Integration name",
+          "gsi_token": "GSI token",
+          "auto_generate_token": "Generate token automatically",
+          "use_spectated_player_data": "Publish spectated player data",
+          "low_health_threshold": "Low health threshold",
+          "low_ammo_threshold": "Low ammo threshold",
+          "estimate_timers": "Estimate missing timers (Experimental)"
+        },
+        "data_description": {
+          "gsi_token": "Leave empty to generate a stable token automatically."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Counter Strike 2 Stats Options",
+        "description": "Download GSI config: [With token]({download_url}) | [Without token]({download_no_token_url})",
+        "data": {
+          "token_action": "Token action",
+          "use_spectated_player_data": "Publish spectated player data",
+          "low_health_threshold": "Low health threshold",
+          "low_ammo_threshold": "Low ammo threshold",
+          "estimate_timers": "Estimate missing timers (Experimental)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": { "name": "Last update" },
+      "payload_counter": { "name": "Payload counter" },
+      "blocks_seen": { "name": "GSI blocks seen" },
+      "known_blocks": { "name": "GSI known blocks" },
+      "provider_steamid": { "name": "Provider SteamID" },
+      "reported_player_name": { "name": "Reported player" },
+      "reported_player_steamid": { "name": "Reported player SteamID" },
+      "player_data_source": { "name": "Player data source" },
+      "spectated_player_data_source": { "name": "Spectated player data source" },
+      "timer_source": { "name": "Timer source" },
+      "map_name": { "name": "Map" },
+      "map_mode": { "name": "Mode" },
+      "map_phase": { "name": "Map phase" },
+      "map_round": { "name": "Map round" },
+      "round_phase": { "name": "Round phase" },
+      "round_win_team": { "name": "Round winning team" },
+      "phase": { "name": "Phase" },
+      "phase_ends_in_seconds": { "name": "Phase ends in" },
+      "phase_ends_at": { "name": "Phase ends at" },
+      "scoreline": { "name": "Scoreline" },
+      "ct_score": { "name": "CT score" },
+      "t_score": { "name": "T score" },
+      "ct_alive": { "name": "CT alive" },
+      "t_alive": { "name": "T alive" },
+      "ct_health_total": { "name": "CT health total" },
+      "t_health_total": { "name": "T health total" },
+      "alive_total": { "name": "Alive total" },
+      "alive_advantage": { "name": "Alive advantage" },
+      "clutch_state": { "name": "Clutch state" },
+      "player_name": { "name": "Player name" },
+      "player_team": { "name": "Player team" },
+      "player_activity": { "name": "Player activity" },
+      "health": { "name": "Health" },
+      "armor": { "name": "Armor" },
+      "money": { "name": "Money" },
+      "equipment_value": { "name": "Equipment value" },
+      "flashed_percent": { "name": "Flashed percent" },
+      "burning_percent": { "name": "Burning percent" },
+      "smoked_percent": { "name": "Smoked percent" },
+      "round_kills": { "name": "Round kills" },
+      "round_headshots": { "name": "Round headshots" },
+      "match_kills": { "name": "Match kills" },
+      "match_deaths": { "name": "Match deaths" },
+      "match_mvps": { "name": "Match MVPs" },
+      "active_weapon_display": { "name": "Active weapon" },
+      "active_weapon_ammo_clip": { "name": "Active weapon ammo clip" },
+      "active_weapon_ammo_reserve": { "name": "Active weapon ammo reserve" },
+      "bomb_state": { "name": "Bomb state" },
+      "bomb_timer_seconds": { "name": "Bomb timer" },
+      "bomb_ends_at": { "name": "Bomb ends at" },
+      "bomb_site": { "name": "Bomb site" },
+      "last_bomb_event": { "name": "Last bomb event" },
+      "spectated_player_name": { "name": "Spectated player name" },
+      "spectated_player_team": { "name": "Spectated player team" },
+      "spectated_health": { "name": "Spectated health" },
+      "spectated_armor": { "name": "Spectated armor" },
+      "spectated_money": { "name": "Spectated money" },
+      "spectated_active_weapon_display": { "name": "Spectated active weapon" },
+      "spectated_active_weapon_ammo_clip": { "name": "Spectated active weapon ammo clip" }
+    },
+    "binary_sensor": {
+      "provider_available": { "name": "Provider block" },
+      "map_available": { "name": "Map block" },
+      "round_available": { "name": "Round block" },
+      "player_available": { "name": "Player block" },
+      "phase_countdowns_available": { "name": "Phase countdowns block" },
+      "bomb_block_available": { "name": "Bomb block" },
+      "allplayers_available": { "name": "All players block" },
+      "allgrenades_available": { "name": "All grenades block" },
+      "phase_timer_available": { "name": "Phase timer available" },
+      "bomb_timer_available": { "name": "Bomb timer available" },
+      "alive": { "name": "Alive" },
+      "low_health": { "name": "Low health" },
+      "low_ammo": { "name": "Low ammo" },
+      "flashed": { "name": "Flashed" },
+      "burning": { "name": "Burning" },
+      "smoked": { "name": "In smoke" },
+      "has_bomb": { "name": "Has bomb" },
+      "bomb_planted": { "name": "Bomb planted" },
+      "spectated_player": { "name": "Spectated player" },
+      "using_spectated_player_data": { "name": "Publishing spectated player data" },
+      "ignored_spectated_player": { "name": "Ignored spectated player" },
+      "player_data_stale": { "name": "Player data stale" },
+      "spectated_player_data_available": { "name": "Spectated player data available" },
+      "spectated_alive": { "name": "Spectated alive" },
+      "spectated_low_health": { "name": "Spectated low health" },
+      "spectated_low_ammo": { "name": "Spectated low ammo" }
+    },
+    "switch": {
+      "use_spectated_player_data": { "name": "Publish spectated player data" }
+    }
+  }
+}
+
