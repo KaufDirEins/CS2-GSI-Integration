@@ -1,6 +1,7 @@
 {
   "domain": "cs2ha",
   "name": "Counter Strike 2 Stats",
+  "categories": ["media_entertainment.gaming"],
   "codeowners": ["@KaufDirEins"],
   "config_flow": true,
   "documentation": "https://github.com/KaufDirEins/CS2-GSI-Integration",
